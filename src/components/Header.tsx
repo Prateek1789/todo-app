@@ -1,9 +1,11 @@
-import { useTodo } from "../context/TodoContext";
+import { useAppSelector } from "../app/hooks";
+import { selectTotalTodos, selectCompletedTodos } from "../app/features/todoSlice";
 
 interface HeaderProps {};
 
 const Header = ({}: HeaderProps) => {
-    const { total, completed } = useTodo();
+    const total = useAppSelector(selectTotalTodos);
+    const completed = useAppSelector(selectCompletedTodos);
     const barWidth = (100 / total) * completed;
     const date = new Date().toLocaleDateString("en-us", { dateStyle: "long" });
 
