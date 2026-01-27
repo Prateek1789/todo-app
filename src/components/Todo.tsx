@@ -1,12 +1,15 @@
 import { useState, type KeyboardEvent } from "react";
-import { useTodo } from "../context/TodoContext";
+import { useAppDispatch } from "../app/hooks";
+import { update, toggle, deleet } from "../app/features/todoSlice";
+import useWindowResize from "../hooks/useWindowResize";
+import type { TodoVals } from "../types/types";
 import { Pencil, Trash2 } from "lucide-react";
-import { type TodoVals } from "../context/TodoContext";
 
 const Todo = ({ id, title, status, priority }: TodoVals) => {
-  const { isMobile, updateTodo, toggleTodo, deleteTodo } = useTodo();
-  const [isEditing, setEditing] = useState(false);
-  const [editingText, setEditingText] = useState(title);
+  const { isMobile } = useWindowResize();
+  const dispatch = useAppDispatch();
+  const [isEditing, setIsEditing] = useState(false);
+  const [newTitle, setNewTitle] = useState(title);
 
   const priorityColors = {
     low: 'bg-blue-50 text-blue-500',
@@ -15,13 +18,13 @@ const Todo = ({ id, title, status, priority }: TodoVals) => {
   };
 
   const updateTitle = () => {
-    updateTodo(id, editingText);
-    setEditing(false);
+    dispatch(update({ id, newTitle }))
+    setIsEditing(false);
   };
 
   const handleEnter = (e: KeyboardEvent) => {
     if (e.key === 'Enter') updateTitle();
-    if (e.key === 'Escape') setEditing(false);
+    if (e.key === 'Escape') setIsEditing(false);
   };
 
   return (
@@ -36,7 +39,7 @@ const Todo = ({ id, title, status, priority }: TodoVals) => {
                    id={`check-todo-${id}`}
                    checked={status}
                    disabled={isEditing}
-                   onChange={() => toggleTodo(id)}
+                   onChange={() => dispatch(toggle({ id }))}
                    className="appearance-none relative w-5 h-5 border border-neutral-300 rounded-md checked:bg-green-100 checked:border-green-400 transition-colors duration-200 cursor-pointer shrink-0"/>
             { title }
           </label>
@@ -47,22 +50,22 @@ const Todo = ({ id, title, status, priority }: TodoVals) => {
         { isEditing &&
           (<input type="text"
                   autoFocus={true}
-                  value={editingText}
+                  value={newTitle}
                   name="editing_input" 
                   id={`editing-input-${id}`} 
                   className="w-1/2 border-0 outline-0 border-b-2 border-blue-400"
-                  onChange={(e) => setEditingText(e.target.value)}
+                  onChange={(e) => setNewTitle(e.target.value)}
                   onKeyDown={handleEnter} />) }
       </div>
       <div className="h-full py-2 flex items-center gap-2 rounded-md">
         <button type="button"
                 className={`todo-btn btn-edit ${isEditing ? 'hidden' : 'inline'} p-1.5 rounded-lg hover:bg-blue-100 peer`}
-                onClick={() => setEditing(prev => !prev)}>
+                onClick={() => setIsEditing(prev => !prev)}>
           <Pencil size={18} className="transition-color duration-200"/>
         </button>
         <button type="button"
                 className="todo-btn btn-del p-1.5 rounded-lg hover:bg-red-100"
-                onClick={() => deleteTodo(id)}>
+                onClick={() => dispatch(deleet({ id }))}>
           <Trash2 size={18} className="transition-color duration-200" />
         </button>
       </div>
