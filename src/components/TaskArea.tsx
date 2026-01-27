@@ -1,16 +1,18 @@
 import Todo from "./Todo";
-import { useTodo } from "../context/TodoContext";
+import { useAppSelector } from "../app/hooks";
+import { selectSortedTodos, selectTotalTodos } from "../app/features/todoSlice";
 import { CircleCheck } from "lucide-react";
 
 interface TaskAreaProps {};
 
 const TaskArea = ({}: TaskAreaProps) => {
-    const { sortedTodos, total } = useTodo();
+    const total = useAppSelector(selectTotalTodos);
+    const sorted = useAppSelector(selectSortedTodos);
 
     return (
         <div className={`w-full h-full px-4 relative rounded-2xl grid content-start gap-3 overflow-y-scroll`}
              style={{ gridTemplateRows: `repeat(${total},minmax(4.25rem, auto))` }}>
-            { sortedTodos?.map(itm => <Todo key={itm.id} 
+            { sorted?.map(itm => <Todo key={itm.id} 
                                       id={itm.id} 
                                       title={itm.title} 
                                       date={itm.date} 
