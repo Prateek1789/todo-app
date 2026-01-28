@@ -1,62 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
 @import "tailwindcss";
 
 @theme {
-  --color-background: oklch(100% 0.002 265);
-  --color-backdrop: hsla(0, 0%, 63%, 0.521);
+  --color-background: oklch(0.9491 0 298.98);
+  --color-card: oklch(100% 0.002 265);
   --color-text: oklch(10% 0 0);
-  --color-check: oklch(40% 0.199 265.638);
-  --color-PH: oklch(25% 0.003 258.338);
-  --color-PM: oklch(45% 0.003 258.338);
-  --color-PL: oklch(65% 0.003 258.338);
+  --color-progress-bg: oklch(0.9067 0 129.63);
+  --color-progress-value: oklch(70.7% 0.165 254.624);
+  --color-tick: oklch(79.2% 0.209 151.711);
+  --color-low: oklch(62.3% 0.214 259.815);
+  --color-medium: oklch(76.9% 0.188 70.08);
+  --color-high: oklch(63.7% 0.237 25.331);
 }
 
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@layer base {
+  :root {
+    font-family: "Inter", sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
 
-  color-scheme: light dark;
-  background-color: #eeeeee;
+    color-scheme: light dark;
+    background-color: var(--color-background);
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    height: 100vh;
+    width: 100vw;
+    min-width: 20rem;
+    min-height: 100vh;
+  }
+  
+  h1 {
+    font-size: 3.2em;
+    line-height: 1.1;
+  }
+
+  a {
+    font-weight: 500;
+    color: #646cff;
+    text-decoration: inherit;
+
+    &:hover { color: #535bf2; }
+  }
+
+  button { 
+    cursor: pointer;
+    &:disabled { cursor: not-allowed; }
+  }
+  button:focus,
+  button:focus-visible { outline: 4px auto -webkit-focus-ring-color; }
+
+  progress,
+  progress::-webkit-progress-bar {
+    border-radius: 1rem;
+    background-color: var(--color-progress-bg);
+    transition: 200ms ease;
+  }
+
+  progress::-webkit-progress-value { 
+    border-radius: 1rem;
+    background-color: var(--color-progress-value);
+    transition: all 200ms ease;
+  }
+
+  progress::-moz-progress-value {
+    border-radius: 1rem;
+    background-color: var(--color-progress-value);
+    transition: all 200ms ease;
+  }
+
+  input[type="checkbox"]:checked::after {
+    content: '✓';
+    top: 50%;
+    left: 50%;
+    font-size: 0.95rem;
+    font-weight: 700;
+    position: absolute;
+    color: var(--color-tick);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: 200ms ease;
+  }
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body {
-  height: 100vh;
-  width: 100vw;
-  min-width: 20rem;
-  min-height: 100vh;
-  display: flex;
-  place-content: center;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border: 1px solid transparent;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  cursor: pointer;
+.todo-btn {
   transition: 200ms ease;
 }
+.todo-btn > svg { color: grey; }
+.btn-edit:hover > svg { color: var(--color-low); }
+.btn-del:hover > svg { color: var(--color-high); }
 
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+.flag-priority-low { stroke: var(--color-low) }
+.flag-priority-medium { stroke: var(--color-medium) }
+.flag-priority-high { stroke: var(--color-high) }
+
+.priority-tag-low {
+  background-color: var(--color-blue-50);
+  color: var(--color-blue-500);
+}
+
+.priority-tag-medium {
+  background-color: var(--color-amber-50);
+  color: var(--color-amber-500);
+}
+
+.priority-tag-high {
+  background-color: var(--color-red-50);
+  color: var(--color-red-500);
 }
