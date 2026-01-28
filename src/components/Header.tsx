@@ -11,9 +11,9 @@ const Header = ({}: HeaderProps) => {
 
     return (
         <header className='w-full h-auto px-4 text-gray-800 rounded-lg flex flex-col gap-4'>
-            <h3 className="font-extrabold text-gray-400">{date}</h3>
+            <h3 className="font-semibold text-gray-400">{date}</h3>
             <div className="flex justify-between items-end">
-                <h1 className="text-sm font-bold">My Day</h1>
+                <h1 className="font-bold">My Day</h1>
                 <span className="flex gap-1 items-baseline text-blue-400 select-none">
                     <p className="text-lg font-bold">{completed}</p>
                     / 
