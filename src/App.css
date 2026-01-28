@@ -1,13 +1,3 @@
-:root {
-    --color-background: oklch(100% 0.005 260);
-    --color-text: oklch(10% 0 0);
-    --color-progress-bg: rgb(224, 224, 224);
-    --color-progress-value: oklch(70.7% 0.165 254.624);
-    --color-tick: oklch(79.2% 0.209 151.711);
-}
-
-#root { color: var(--color-text); }
-
 .todo,
 dialog {
     background-color: var(--color-background);
