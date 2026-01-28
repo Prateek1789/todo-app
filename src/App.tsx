@@ -1,7 +1,6 @@
 import Header from './components/Header'
 import TaskArea from './components/TaskArea'
 import TodoForm from './components/TodoForm'
-import './App.css'
 
 function App() {
   return (
