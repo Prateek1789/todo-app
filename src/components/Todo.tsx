@@ -11,14 +11,8 @@ const Todo = ({ id, title, status, priority }: TodoVals) => {
   const [isEditing, setIsEditing] = useState(false);
   const [newTitle, setNewTitle] = useState(title);
 
-  const priorityColors = {
-    low: 'bg-blue-50 text-blue-500',
-    medium: 'bg-amber-50 text-amber-500 ',
-    high: 'bg-red-50 text-red-500',
-  };
-
   const updateTitle = () => {
-    dispatch(update({ id, newTitle }))
+    dispatch(update({ id, newTitle }));
     setIsEditing(false);
   };
 
@@ -29,7 +23,7 @@ const Todo = ({ id, title, status, priority }: TodoVals) => {
 
   return (
     <div data-id={id}
-         className={`w-full h-full px-4 py-2.5 md:px-6 flex justify-between rounded-2xl bg-background shadow-lg shadow-neutral-300`}>
+         className={`w-full h-full px-4 py-2.5 md:px-6 flex justify-between rounded-2xl bg-card shadow-lg shadow-neutral-300`}>
       <div className="w-full flex items-center gap-2 md:gap-4">
         <div className="flex items-center gap-2">
           <label htmlFor={`check-todo-${id}`}
@@ -43,7 +37,7 @@ const Todo = ({ id, title, status, priority }: TodoVals) => {
                    className="appearance-none relative w-5 h-5 border border-neutral-300 rounded-md checked:bg-green-100 checked:border-green-400 transition-colors duration-200 cursor-pointer shrink-0"/>
             { title }
           </label>
-          <span className={`${isEditing ? 'hidden': 'flex'} ${priorityColors[priority]} py-0.25 px-1 md:py-0.5 md:px-1.5 uppercase rounded-sm text-xs md:text-[0.7rem] font-semibold select-none`}>
+          <span className={`${isEditing ? 'hidden': 'flex'} priority-tag-${priority} py-0.25 px-1 md:py-0.5 md:px-1.5 uppercase rounded-sm text-xs md:text-[0.7rem] font-semibold select-none`}>
             { isMobile ? priority.charAt(0) : priority }
           </span>
         </div>
@@ -61,7 +55,7 @@ const Todo = ({ id, title, status, priority }: TodoVals) => {
         <button type="button"
                 className={`todo-btn btn-edit ${isEditing ? 'hidden' : 'inline'} p-1.5 rounded-lg hover:bg-blue-100 peer`}
                 onClick={() => setIsEditing(prev => !prev)}>
-          <Pencil size={18} className="transition-color duration-200"/>
+          <Pencil size={18} className="transition-color duration-200" />
         </button>
         <button type="button"
                 className="todo-btn btn-del p-1.5 rounded-lg hover:bg-red-100"
